@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Categorías{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Categorías de solicitudes</h1><p class="sub">Tipos de servicio y tiempo de respuesta (SLA) base</p></div><a class="btn" href="{% url 'categoria_crear' %}">+ Nueva categoría</a></div>
+<div class="card" style="padding:0"><table><thead><tr><th>Nombre</th><th>Descripción</th><th>SLA (h)</th><th>Solicitudes</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for c in categorias %}<tr><td><b>{{ c.nombre }}</b></td><td>{{ c.descripcion }}</td><td>{{ c.sla_horas }}</td><td>{{ c.total }}</td>
+ <td><span class="badge {% if c.activa %}b-RESUELTA{% else %}b-CERRADA{% endif %}">{% if c.activa %}Activa{% else %}Inactiva{% endif %}</span></td>
+ <td style="white-space:nowrap"><a class="btn sec sm" href="{% url 'categoria_editar' c.pk %}">Editar</a>
+ <form method="post" action="{% url 'categoria_alternar' c.pk %}" style="display:inline">{% csrf_token %}<button class="btn sec sm" type="submit">{% if c.activa %}Desactivar{% else %}Activar{% endif %}</button></form></td></tr>
+{% endfor %}</tbody></table></div>
+{% endblock %}

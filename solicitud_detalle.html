@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ s.codigo }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ s.codigo }} · {{ s.titulo }}</h1>
+  <p class="sub"><span class="badge b-{{ s.estado }}">{{ s.get_estado_display }}</span>
+  <span class="badge p-{{ s.prioridad }}">{{ s.get_prioridad_display }}</span>
+  <span class="sla sla-{{ s.estado_sla }}"><i></i>{{ s.etiqueta_sla }}</span></p></div>
+  <a class="btn sec" href="{% url 'solicitud_lista' %}">← Volver</a></div>
+
+<div class="grid g-main">
+<div>
+  <div class="card"><h2>Detalle</h2>
+    <dl class="kv">
+      <dt>Descripción</dt><dd style="white-space:pre-line">{{ s.descripcion }}</dd>
+      <dt>Categoría</dt><dd>{{ s.categoria }}</dd>
+      <dt>Solicitante</dt><dd>{{ s.solicitante.nombre_completo }}{% if s.solicitante.codigo %} · {{ s.solicitante.codigo }}{% endif %}</dd>
+      <dt>Canal</dt><dd>{{ s.get_canal_display }}</dd>
+      <dt>Responsable</dt><dd>{{ s.responsable.nombre_completo|default:"Sin asignar" }}</dd>
+      <dt>Registrada</dt><dd>{{ s.fecha_registro|date:"d/m/Y H:i" }}</dd>
+      <dt>Fecha límite (SLA)</dt><dd>{{ s.fecha_limite|date:"d/m/Y H:i" }}</dd>
+      {% if s.solucion %}<dt>Solución</dt><dd style="white-space:pre-line"><b>{{ s.solucion }}</b></dd>{% endif %}
+    </dl></div>
+
+  <div class="card"><h2>Observaciones</h2>
+    {% for o in observaciones %}<div class="obs"><b>{{ o.autor.nombre_completo }}</b> <small class="sub">· {{ o.fecha|date:"d/m/Y H:i" }}</small><br>{{ o.texto }}</div>
+    {% empty %}<p class="sub">Sin observaciones registradas.</p>{% endfor %}
+    {% if form_obs %}<form method="post" action="{% url 'solicitud_observar' s.pk %}" style="margin-top:.8rem">{% csrf_token %}
+      <div class="field">{{ form_obs.texto }}</div><button class="btn sm" type="submit">Agregar observación</button></form>{% endif %}
+  </div>
+
+  <div class="card"><h2>Historial de movimientos</h2>
+    <ul class="timeline">{% for m in movimientos %}
+      <li><b>{% if m.estado_anterior %}{{ m.get_estado_anterior_display }} → {% endif %}{{ m.get_estado_nuevo_display }}</b><br>
+        {{ m.motivo }}<br><small>{{ m.usuario.nombre_completo }} · {{ m.fecha|date:"d/m/Y H:i" }}</small></li>
+    {% endfor %}</ul></div>
+</div>
+
+<div>
+  {% if not s.es_modificable and not hay_destinos %}
+    <div class="card"><h3>🔒 Solicitud {{ s.get_estado_display|lower }}</h3><p class="sub">No admite modificaciones{% if s.estado == "CERRADA" %}; solo una reapertura autorizada.{% else %}.{% endif %}</p></div>
+  {% endif %}
+  {% if form_asignar %}<div class="card"><h3>Asignar / reasignar responsable</h3>
+    <form method="post" action="{% url 'solicitud_asignar' s.pk %}">{% csrf_token %}{% include "_form_campos.html" with form=form_asignar %}
+    <button class="btn sm" type="submit">Asignar</button></form></div>{% endif %}
+  {% if hay_destinos %}<div class="card"><h3>Cambiar estado</h3>
+    <form method="post" action="{% url 'solicitud_cambiar_estado' s.pk %}">{% csrf_token %}{% include "_form_campos.html" with form=form_estado %}
+    <button class="btn sm" type="submit">Actualizar estado</button></form></div>{% endif %}
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+<div class="card"><h2>{{ titulo }}</h2>
+{% for f in filas %}<div class="bar-row"><span>{{ f.nombre }}</span><div class="bar"><span style="width:{{ f.ancho }}%"></span></div><b>{{ f.n }} <small class="sub">({{ f.pct }}%)</small></b></div>
+{% empty %}<p class="empty">Sin datos para el filtro actual.</p>{% endfor %}</div>

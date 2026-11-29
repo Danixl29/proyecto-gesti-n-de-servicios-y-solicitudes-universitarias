@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notificaciones{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Notificaciones</h1><p class="sub">Avisos internos sobre tus solicitudes</p></div>
+  <form method="post" action="{% url 'notificacion_leer_todas' %}">{% csrf_token %}<button class="btn sec" type="submit">Marcar todas como leídas</button></form></div>
+<div class="card" style="padding:0">
+{% for n in pagina %}
+<form method="post" action="{% url 'notificacion_leer' n.pk %}">{% csrf_token %}
+  <button type="submit" class="notif {% if not n.leida %}unread{% endif %}" style="all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box;padding:.85rem 1.2rem;border-bottom:1px solid var(--line);{% if not n.leida %}background:#f0fafb;font-weight:600{% endif %}">
+    {% if not n.leida %}● {% endif %}{{ n.mensaje }}<br><small style="color:var(--muted);font-weight:400">{{ n.fecha|date:"d/m/Y H:i" }}</small></button></form>
+{% empty %}<p class="empty">No tienes notificaciones.</p>{% endfor %}
+</div>
+{% include "_paginador.html" %}
+{% endblock %}

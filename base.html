@@ -1,0 +1,43 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Atiende+{% endblock %} · Atiende+</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">A+</span><span>Atiende+<small>SOLICITUDES UNIVERSITARIAS</small></span></div>
+    <nav class="nav">
+      {% with u=request.user n=request.resolver_match.url_name %}
+      <a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}active{% endif %}">Inicio</a>
+      <a href="{% url 'solicitud_lista' %}" class="{% if 'solicitud_lista' in n or 'solicitud_detalle' in n %}active{% endif %}">
+        {% if u.es_estudiante %}Mis solicitudes{% elif u.es_funcionario %}Mis asignadas{% else %}Solicitudes{% endif %}</a>
+      {% if u.es_estudiante or u.es_gestor %}
+      <a href="{% url 'solicitud_crear' %}" class="{% if n == 'solicitud_crear' %}active{% endif %}">Nueva solicitud</a>
+      {% endif %}
+      <a href="{% url 'notificacion_lista' %}" class="{% if n == 'notificacion_lista' %}active{% endif %}">Notificaciones
+        {% if no_leidas %}<span class="pill">{{ no_leidas }}</span>{% endif %}</a>
+      {% if u.es_gestor %}<div class="sec">Supervisión</div>
+      <a href="{% url 'reporte' %}" class="{% if n == 'reporte' %}active{% endif %}">Reportes y estadísticas</a>{% endif %}
+      {% if u.es_admin %}<div class="sec">Administración</div>
+      <a href="{% url 'usuario_lista' %}" class="{% if 'usuario' in n %}active{% endif %}">Usuarios y roles</a>
+      <a href="{% url 'categoria_lista' %}" class="{% if 'categoria' in n %}active{% endif %}">Categorías</a>{% endif %}
+      {% endwith %}
+    </nav>
+    <div class="userbox">
+      <b>{{ request.user.nombre_completo }}</b>
+      <span class="rol">{{ request.user.get_rol_display }}</span><br><br>
+      <a href="{% url 'perfil' %}">Mi perfil</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Salir</button></form>
+    </div>
+  </aside>
+  <main>
+    {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

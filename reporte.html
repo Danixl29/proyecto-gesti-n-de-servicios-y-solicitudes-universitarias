@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Reportes y estadísticas</h1><p class="sub">Indicadores por estado, categoría, prioridad, responsable y periodo</p></div>
+<a class="btn sec" href="{% url 'reporte_csv' %}?{{ query }}">⬇ Exportar CSV</a></div>
+<form class="card" method="get" style="display:grid;grid-template-columns:repeat(6,1fr) auto;gap:.6rem;align-items:end">
+  {% for f in form %}<div class="field" style="margin:0"><label>{{ f.label }}</label>{{ f }}</div>{% endfor %}
+  <button class="btn" type="submit">Aplicar</button>
+  {% if form.non_field_errors %}<div style="grid-column:1/-1">{{ form.non_field_errors }}</div>{% endif %}
+</form>
+<div class="grid g4">
+  <div class="card stat"><div class="n">{{ stats.total }}</div><div class="l">Solicitudes en el filtro</div></div>
+  <div class="card stat"><div class="n">{% if stats.cumplimiento_sla is not None %}{{ stats.cumplimiento_sla }}%{% else %}—{% endif %}</div><div class="l">Cumplimiento de SLA ({{ stats.resueltas }} resueltas)</div></div>
+  <div class="card stat"><div class="n">{% if stats.promedio_horas is not None %}{{ stats.promedio_horas }} h{% else %}—{% endif %}</div><div class="l">Tiempo promedio de resolución</div></div>
+  <div class="card stat" style="border-color:var(--bad)"><div class="n">{{ stats.vencidas }}</div><div class="l">Abiertas con SLA vencido</div></div>
+</div>
+<div class="grid g2" style="margin-top:1rem">
+  {% include "reportes/_barras.html" with titulo="Por estado" filas=stats.por_estado %}
+  {% include "reportes/_barras.html" with titulo="Por categoría" filas=stats.por_categoria %}
+  {% include "reportes/_barras.html" with titulo="Por prioridad" filas=stats.por_prioridad %}
+  {% include "reportes/_barras.html" with titulo="Por responsable" filas=stats.por_responsable %}
+  {% include "reportes/_barras.html" with titulo="Por mes de registro" filas=stats.por_mes %}
+</div>
+{% endblock %}

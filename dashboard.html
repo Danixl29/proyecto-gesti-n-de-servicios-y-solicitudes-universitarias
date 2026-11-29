@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Hola, {{ request.user.first_name|default:request.user.username }} 👋</h1>
+    <p class="sub">{% if request.user.es_estudiante %}Resumen de tus solicitudes{% elif request.user.es_funcionario %}Resumen de las solicitudes asignadas a ti{% else %}Resumen general de solicitudes{% endif %} · {{ total }} en total</p></div>
+  {% if request.user.es_estudiante or request.user.es_gestor %}<a class="btn" href="{% url 'solicitud_crear' %}">+ Nueva solicitud</a>{% endif %}
+</div>
+
+<div class="grid g4">
+  {% for label, n, cod in tarjetas %}
+  <div class="card stat"><a href="{% url 'solicitud_lista' %}?estado={{ cod }}"><div class="n">{{ n }}</div><div class="l">{{ label }}</div></a></div>
+  {% endfor %}
+  {% if sin_asignar is not None %}<div class="card stat" style="border-color:var(--amber)"><a href="{% url 'solicitud_lista' %}?estado=REGISTRADA"><div class="n">{{ sin_asignar }}</div><div class="l">Pendientes de asignar</div></a></div>{% endif %}
+  <div class="card stat" style="border-color:var(--bad)"><div class="n">{{ n_vencidas }}</div><div class="l">Con SLA vencido</div></div>
+</div>
+
+<div class="grid g-main" style="margin-top:1rem">
+  <div class="card">
+    <h2>Solicitudes recientes</h2>
+    {% if recientes %}
+    <table><thead><tr><th>Código</th><th>Asunto</th><th>Estado</th><th>SLA</th></tr></thead><tbody>
+      {% for s in recientes %}
+      <tr><td><a href="{% url 'solicitud_detalle' s.pk %}">{{ s.codigo }}</a></td><td>{{ s.titulo|truncatechars:42 }}</td>
+        <td><span class="badge b-{{ s.estado }}">{{ s.get_estado_display }}</span></td>
+        <td><span class="sla sla-{{ s.estado_sla }}"><i></i></span></td></tr>
+      {% endfor %}</tbody></table>
+    {% else %}<p class="empty">Aún no hay solicitudes.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>⏱ Atención prioritaria</h2>
+    {% for s in vencidas %}
+      <p style="margin:.2rem 0 .7rem"><a href="{% url 'solicitud_detalle' s.pk %}"><b>{{ s.codigo }}</b></a> · {{ s.titulo|truncatechars:34 }}<br>
+      <small class="sub">Venció el {{ s.fecha_limite|date:"d/m/Y H:i" }}</small></p>
+    {% empty %}<p class="empty">Sin solicitudes vencidas. ¡Buen trabajo!</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Acceso denegado{% endblock %}
+{% block content %}<div class="card" style="max-width:520px;margin:3rem auto;text-align:center"><div style="font-size:3rem;font-weight:800;color:var(--teal)">403</div><h2>Acceso denegado</h2><p class="sub">No tienes permiso para ver esta página con tu rol actual.</p><a class="btn" href="{% url 'dashboard' %}">Volver al inicio</a></div>{% endblock %}

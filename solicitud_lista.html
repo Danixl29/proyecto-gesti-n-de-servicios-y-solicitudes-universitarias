@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ titulo }}</h1><p class="sub">{{ pagina.paginator.count }} resultado(s)</p></div>
+  {% if request.user.es_estudiante or request.user.es_gestor %}<a class="btn" href="{% url 'solicitud_crear' %}">+ Nueva solicitud</a>{% endif %}</div>
+<form class="card filters" method="get">
+  <div class="field"><label>Buscar</label>{{ form.q }}</div>
+  <div class="field"><label>Estado</label>{{ form.estado }}</div>
+  <div class="field"><label>Categoría</label>{{ form.categoria }}</div>
+  <div class="field"><label>Prioridad</label>{{ form.prioridad }}</div>
+  <button class="btn" type="submit">Filtrar</button>
+</form>
+<div class="card" style="padding:0;overflow:auto">
+{% if pagina %}
+<table><thead><tr><th>Código</th><th>Asunto</th><th>Categoría</th>{% if not request.user.es_estudiante %}<th>Solicitante</th>{% endif %}<th>Prioridad</th><th>Estado</th><th>Responsable</th><th>SLA</th><th>Registro</th></tr></thead><tbody>
+{% for s in pagina %}
+<tr><td><a href="{% url 'solicitud_detalle' s.pk %}"><b>{{ s.codigo }}</b></a></td><td>{{ s.titulo|truncatechars:38 }}</td><td>{{ s.categoria }}</td>
+  {% if not request.user.es_estudiante %}<td>{{ s.solicitante.nombre_completo }}</td>{% endif %}
+  <td><span class="badge p-{{ s.prioridad }}">{{ s.get_prioridad_display }}</span></td>
+  <td><span class="badge b-{{ s.estado }}">{{ s.get_estado_display }}</span></td>
+  <td>{{ s.responsable.nombre_completo|default:"—" }}</td>
+  <td><span class="sla sla-{{ s.estado_sla }}"><i></i>{{ s.fecha_limite|date:"d/m H:i" }}</span></td>
+  <td>{{ s.fecha_registro|date:"d/m/Y" }}</td></tr>
+{% endfor %}</tbody></table>
+{% else %}<p class="empty">No hay solicitudes que coincidan con los filtros.</p>{% endif %}
+</div>
+{% include "_paginador.html" %}
+{% endblock %}

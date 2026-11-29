@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Nueva solicitud{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Nueva solicitud</h1><p class="sub">Todos los campos son obligatorios. Quedará en estado <b>Registrada</b>.</p></div></div>
+<div class="card" style="max-width:720px">
+<form method="post" novalidate>{% csrf_token %}{% include "_form_campos.html" %}
+  <button class="btn" type="submit">Registrar solicitud</button> <a class="btn sec" href="{% url 'solicitud_lista' %}">Cancelar</a>
+</form></div>
+{% endblock %}

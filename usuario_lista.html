@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Usuarios y roles</h1><p class="sub">{{ pagina.paginator.count }} usuario(s)</p></div><a class="btn" href="{% url 'usuario_crear' %}">+ Nuevo usuario</a></div>
+<form class="card filters" method="get" style="grid-template-columns:2fr 1fr auto">
+  <div class="field"><label>Buscar</label><input type="text" name="q" value="{{ q }}" placeholder="Nombre, usuario, correo o código"></div>
+  <div class="field"><label>Rol</label><select name="rol"><option value="">Todos</option>{% for v, l in roles %}<option value="{{ v }}" {% if v == rol %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <button class="btn" type="submit">Filtrar</button></form>
+<div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Código</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for u in pagina %}<tr><td><b>{{ u.username }}</b></td><td>{{ u.nombre_completo }}</td><td>{{ u.email }}</td><td>{{ u.get_rol_display }}</td><td>{{ u.codigo|default:"—" }}</td>
+<td><span class="badge {% if u.is_active %}b-RESUELTA{% else %}b-RECHAZADA{% endif %}">{% if u.is_active %}Activo{% else %}Inactivo{% endif %}</span></td>
+<td style="white-space:nowrap"><a class="btn sec sm" href="{% url 'usuario_editar' u.pk %}">Editar</a>
+<form method="post" action="{% url 'usuario_alternar_activo' u.pk %}" style="display:inline">{% csrf_token %}<button class="btn sec sm" type="submit">{% if u.is_active %}Desactivar{% else %}Activar{% endif %}</button></form></td></tr>
+{% endfor %}</tbody></table></div>
+{% include "_paginador.html" with params=request.GET.urlencode %}
+{% endblock %}

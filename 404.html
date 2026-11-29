@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}No encontrado{% endblock %}
+{% block content %}<div class="card" style="max-width:520px;margin:3rem auto;text-align:center"><div style="font-size:3rem;font-weight:800;color:var(--teal)">404</div><h2>No encontrado</h2><p class="sub">La página o solicitud que buscas no existe.</p><a class="btn" href="{% url 'dashboard' %}">Volver al inicio</a></div>{% endblock %}

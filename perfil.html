@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Mi perfil{% endblock %}
+{% block content %}
+<div class="head"><h1>Mi perfil</h1></div>
+<div class="card" style="max-width:600px"><dl class="kv">
+<dt>Usuario</dt><dd>{{ request.user.username }}</dd><dt>Nombre</dt><dd>{{ request.user.nombre_completo }}</dd>
+<dt>Correo</dt><dd>{{ request.user.email }}</dd><dt>Rol</dt><dd>{{ request.user.get_rol_display }}</dd>
+<dt>Código</dt><dd>{{ request.user.codigo|default:"—" }}</dd><dt>Dependencia</dt><dd>{{ request.user.dependencia|default:"—" }}</dd></dl>
+<p><a class="btn" href="{% url 'cambiar_clave' %}">Cambiar contraseña</a></p></div>
+{% endblock %}

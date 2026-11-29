@@ -1,0 +1,17 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingresar · Atiende+</title><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body><div class="login-wrap"><div class="login-card">
+  <div class="brand"><span class="logo">A+</span><span>Atiende+<small style="color:#66778a">SOLICITUDES UNIVERSITARIAS</small></span></div>
+  <h2>Inicia sesión</h2>
+  <p class="sub" style="margin-bottom:1rem">Gestiona y consulta tus solicitudes en un solo lugar.</p>
+  <form method="post">{% csrf_token %}
+    {% if form.errors %}<ul class="messages"><li class="error">Usuario o contraseña incorrectos. Verifica tus datos.</li></ul>{% endif %}
+    <div class="field"><label for="id_username">Usuario</label><input type="text" name="username" id="id_username" autofocus required></div>
+    <div class="field"><label for="id_password">Contraseña</label><input type="password" name="password" id="id_password" required></div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn" style="width:100%" type="submit">Ingresar</button>
+  </form>
+  <div class="demo"><b>Datos de demostración</b> (tras ejecutar <code>seed_demo</code>):<br>
+    admin · supervisor · estudiante1 · funcionario1<br>Contraseña: <code>Atiende2026*</code></div>
+</div></div></body></html>
