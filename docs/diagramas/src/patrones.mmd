@@ -1,0 +1,65 @@
+classDiagram
+direction TB
+class EstadoSolicitud {
+  <<abstract>>
+  +codigo
+  +transiciones : dict
+  +modificable : bool
+  +destinos() list
+  +puede_transicionar(destino, usuario, solicitud) bool
+  +destinos_para(usuario, solicitud) list
+}
+class EstadoRegistrada
+class EstadoAsignada
+class EstadoEnProceso
+class EstadoResuelta
+class EstadoCerrada
+class EstadoRechazada
+class EstadoReabierta
+EstadoSolicitud <|-- EstadoRegistrada
+EstadoSolicitud <|-- EstadoAsignada
+EstadoSolicitud <|-- EstadoEnProceso
+EstadoSolicitud <|-- EstadoResuelta
+EstadoSolicitud <|-- EstadoCerrada
+EstadoSolicitud <|-- EstadoRechazada
+EstadoSolicitud <|-- EstadoReabierta
+class Solicitud {
+  +estado
+}
+Solicitud ..> EstadoSolicitud : estado_de(solicitud)
+class Servicios {
+  <<module>>
+  +registrar_solicitud()
+  +asignar_responsable()
+  +cambiar_estado()
+  +agregar_observacion()
+  +solicitudes_visibles()
+}
+Servicios ..> EstadoSolicitud : valida transición
+class Sujeto {
+  -observadores : list
+  +suscribir(o)
+  +desuscribir(o)
+  +notificar(evento)
+}
+class Observador {
+  <<abstract>>
+  +actualizar(evento)
+}
+class NotificadorInterno {
+  +actualizar(evento)
+}
+class NotificadorCorreo {
+  +actualizar(evento)
+}
+class Evento {
+  +tipo
+  +solicitud
+  +actor
+  +detalle
+}
+Observador <|-- NotificadorInterno
+Observador <|-- NotificadorCorreo
+Sujeto "1" o-- "0..*" Observador
+Servicios ..> Sujeto : publica evento
+Sujeto ..> Evento

@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=1.6; fontname="Helvetica"; bgcolor="white";
+  node [fontname="Helvetica", fontsize=11];
+  edge [arrowhead=none, color="#44556a"];
+  node [shape=box, style="rounded,filled", fillcolor="#f2a33a", color="#b36b00", penwidth=1.5, height=0.7];
+  EST [label="👤\nEstudiante"]; FUN [label="👤\nFuncionario"]; SUP [label="👤\nSupervisor"]; ADM [label="👤\nAdministrador"];
+  subgraph cluster_sis {
+    label="Sistema Atiende+"; style="rounded"; color="#0e7c86"; fontsize=14; fontcolor="#0e7c86"; penwidth=2;
+    node [shape=ellipse, style=filled, fillcolor="#e8f5f6", color="#0e7c86", penwidth=1.2, height=0.55];
+    CU01 [label="CU01 Iniciar sesión"]; CU02 [label="CU02 Gestionar usuarios y roles"];
+    CU03 [label="CU03 Gestionar categorías"]; CU04 [label="CU04 Registrar solicitud"];
+    CU05 [label="CU05 Consultar mis solicitudes"]; CU06 [label="CU06 Consultar solicitudes asignadas"];
+    CU07 [label="CU07 Asignar / reasignar responsable"]; CU08 [label="CU08 Actualizar estado"];
+    CU09 [label="CU09 Registrar observaciones y solución"]; CU10 [label="CU10 Consultar historial"];
+    CU11 [label="CU11 Recibir notificaciones"]; CU12 [label="CU12 Generar reportes y estadísticas"];
+    CU13 [label="CU13 Reabrir solicitud"]; CU14 [label="CU14 Registrar a nombre de un solicitante"];
+  }
+  EST -> CU01; EST -> CU04; EST -> CU05; EST -> CU10; EST -> CU11; EST -> CU13;
+  FUN -> CU01; FUN -> CU06; FUN -> CU08; FUN -> CU09; FUN -> CU10; FUN -> CU11;
+  SUP -> CU01; SUP -> CU07; SUP -> CU12; SUP -> CU10; SUP -> CU13; SUP -> CU14; SUP -> CU11;
+  ADM -> CU01; ADM -> CU02; ADM -> CU03; ADM -> CU07; ADM -> CU12; ADM -> CU14;
+}

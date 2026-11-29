@@ -1,0 +1,72 @@
+erDiagram
+USUARIO ||--o{ SOLICITUD : "solicita"
+USUARIO |o--o{ SOLICITUD : "es responsable"
+CATEGORIA ||--o{ SOLICITUD : "clasifica"
+SOLICITUD ||--|{ MOVIMIENTO : "historial"
+SOLICITUD ||--o{ OBSERVACION : "tiene"
+SOLICITUD ||--o{ NOTIFICACION : "genera"
+USUARIO ||--o{ MOVIMIENTO : "realiza"
+USUARIO ||--o{ OBSERVACION : "escribe"
+USUARIO ||--o{ NOTIFICACION : "recibe"
+USUARIO {
+  bigint id PK
+  varchar username UK
+  varchar password
+  varchar first_name
+  varchar last_name
+  varchar email
+  varchar rol
+  varchar codigo UK
+  varchar telefono
+  varchar dependencia
+  bool is_active
+}
+CATEGORIA {
+  bigint id PK
+  varchar nombre UK
+  varchar descripcion
+  int sla_horas
+  bool activa
+}
+SOLICITUD {
+  bigint id PK
+  varchar codigo UK
+  datetime fecha_registro
+  bigint solicitante_id FK
+  bigint categoria_id FK
+  bigint responsable_id FK
+  varchar titulo
+  text descripcion
+  varchar prioridad
+  varchar canal
+  varchar estado
+  text solucion
+  datetime fecha_limite
+  datetime fecha_resolucion
+  datetime fecha_cierre
+}
+MOVIMIENTO {
+  bigint id PK
+  bigint solicitud_id FK
+  bigint usuario_id FK
+  varchar tipo
+  varchar estado_anterior
+  varchar estado_nuevo
+  datetime fecha
+  text motivo
+}
+OBSERVACION {
+  bigint id PK
+  bigint solicitud_id FK
+  bigint autor_id FK
+  text texto
+  datetime fecha
+}
+NOTIFICACION {
+  bigint id PK
+  bigint destinatario_id FK
+  bigint solicitud_id FK
+  varchar mensaje
+  datetime fecha
+  bool leida
+}

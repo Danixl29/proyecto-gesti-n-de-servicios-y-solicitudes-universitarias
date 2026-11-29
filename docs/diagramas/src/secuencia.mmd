@@ -1,0 +1,25 @@
+sequenceDiagram
+actor F as Funcionario
+participant V as Vista
+participant S as servicios
+participant E as Estado (State)
+participant M as Modelos / BD
+participant B as Sujeto (bus)
+participant N as NotificadorInterno
+F->>V: POST cambiar estado (RESUELTA, solución)
+V->>S: cambiar_estado(usuario, solicitud, destino, solucion)
+S->>E: estado_de(solicitud).destinos()
+E-->>S: destinos válidos
+S->>E: puede_transicionar(destino, usuario, solicitud)
+E-->>S: true / false
+alt transición inválida o sin solución
+ S-->>V: ReglaNegocioError
+ V-->>F: mensaje de error
+else válido
+ S->>M: guardar solicitud + crear Movimiento
+ S->>B: notificar(Evento ESTADO)
+ B->>N: actualizar(evento)
+ N->>M: crear Notificacion para destinatarios
+ S-->>V: solicitud actualizada
+ V-->>F: mensaje de éxito
+end

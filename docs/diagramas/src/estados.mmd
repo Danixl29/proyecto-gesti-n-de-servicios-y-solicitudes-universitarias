@@ -1,0 +1,21 @@
+stateDiagram-v2
+direction TB
+[*] --> REGISTRADA : estudiante registra
+REGISTRADA --> ASIGNADA : asignar<br/>(Admin/Supervisor)
+REGISTRADA --> RECHAZADA : rechazar con motivo
+ASIGNADA --> EN_PROCESO : iniciar<br/>(responsable)
+ASIGNADA --> RECHAZADA : rechazar con motivo
+EN_PROCESO --> RESUELTA : registrar solución<br/>(responsable)
+RESUELTA --> CERRADA : confirmar<br/>(solicitante)
+RESUELTA --> REABIERTA : reabrir con motivo
+CERRADA --> REABIERTA : reapertura autorizada<br/>(Admin/Supervisor)
+REABIERTA --> EN_PROCESO : retomar<br/>(responsable)
+REABIERTA --> ASIGNADA : reasignar
+RECHAZADA --> [*]
+CERRADA --> [*]
+note right of ASIGNADA
+  Reasignar (Admin/Supervisor) desde
+  ASIGNADA o EN_PROCESO deja la
+  solicitud en ASIGNADA con el nuevo
+  responsable y registra el movimiento.
+end note

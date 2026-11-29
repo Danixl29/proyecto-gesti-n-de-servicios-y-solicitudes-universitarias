@@ -1,0 +1,55 @@
+classDiagram
+direction LR
+class Usuario {
+  +username
+  +rol : Rol
+  +codigo
+  +email
+  +es_gestor() bool
+  +nombre_completo() str
+}
+class Categoria {
+  +nombre
+  +descripcion
+  +sla_horas : int
+  +activa : bool
+}
+class Solicitud {
+  +codigo
+  +fecha_registro
+  +titulo
+  +descripcion
+  +prioridad : Prioridad
+  +canal : Canal
+  +estado : Estado
+  +solucion
+  +fecha_limite
+  +calcular_fecha_limite() datetime
+  +estado_sla() str
+  +es_modificable() bool
+}
+class Movimiento {
+  +tipo
+  +estado_anterior
+  +estado_nuevo
+  +fecha
+  +motivo
+}
+class Observacion {
+  +texto
+  +fecha
+}
+class Notificacion {
+  +mensaje
+  +fecha
+  +leida : bool
+}
+Usuario "1" --> "0..*" Solicitud : solicita
+Usuario "0..1" --> "0..*" Solicitud : es responsable de
+Categoria "1" --> "0..*" Solicitud : clasifica
+Solicitud "1" *-- "1..*" Movimiento : historial
+Solicitud "1" *-- "0..*" Observacion : tiene
+Solicitud "1" *-- "0..*" Notificacion : genera
+Usuario "1" --> "0..*" Movimiento : realiza
+Usuario "1" --> "0..*" Observacion : escribe
+Usuario "1" --> "0..*" Notificacion : recibe

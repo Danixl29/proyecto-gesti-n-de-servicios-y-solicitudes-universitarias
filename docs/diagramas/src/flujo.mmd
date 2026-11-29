@@ -1,0 +1,20 @@
+flowchart TB
+A([Inicio]):::est --> B[Estudiante registra la solicitud]:::est
+B --> C{¿Datos válidos?}:::sis
+C -- No --> B
+C -- Sí --> D[Sistema crea REGISTRADA,<br/>calcula SLA y notifica]:::sis
+D --> F{¿Procede?}:::sup
+F -- No --> G[Rechaza con motivo<br/>→ RECHAZADA]:::sup
+F -- Sí --> H[Asigna funcionario<br/>→ ASIGNADA]:::sup
+H --> J[Funcionario atiende<br/>→ EN_PROCESO]:::fun
+J --> M[Registra solución<br/>→ RESUELTA]:::fun
+M --> N{¿Conforme?}:::est
+N -- Sí --> O[Cierra → CERRADA]:::est
+N -- No --> P[Reabre con motivo<br/>→ REABIERTA]:::est
+P --> H
+G --> Z([Fin])
+O --> Z
+classDef est fill:#fdecd2,stroke:#b36b00,color:#1c2733
+classDef sis fill:#e8f5f6,stroke:#0e7c86,color:#1c2733
+classDef sup fill:#e0e4fb,stroke:#3a46a8,color:#1c2733
+classDef fun fill:#d9f2e5,stroke:#17704a,color:#1c2733
